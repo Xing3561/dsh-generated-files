@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-generated-files
+      name: '@local/dsh-generated-files'

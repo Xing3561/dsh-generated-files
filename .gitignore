@@ -1,0 +1,22 @@
+# Dependencies and local environment
+node_modules/
+.pnpm-store/
+.cache/
+.tmp/
+.tmp-research/
+.dsh-pilot/
+.dsh-vision-router/
+
+# Local runtime data / secrets
+generated-files-v1.json
+*.log
+*.local
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
