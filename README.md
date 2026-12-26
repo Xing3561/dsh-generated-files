@@ -25,7 +25,7 @@
 
 ![AI生成的文件主面板](docs/list.png)
 
-每个对话是一张卡片，默认只展开最近一次对话；标题行始终显示文件数、新建 / 修改数量和最近生成时间，支持全部展开、全部收起并记住选择。
+每个对话是一张卡片，默认全部收起；标题行始终显示文件数、新建 / 修改数量和最近生成时间，支持全部展开、全部收起并记住选择。
 
 ![文件「更多…」菜单](docs/actions.png)
 
@@ -35,7 +35,7 @@
 
 - **按对话分组**：左侧栏入口 + 主面板，按对话列出文件；子代理的文件归到主对话组。
 - **生成时间线**：每条记录包含文件名、完整路径、所属对话、新建 / 修改状态、首次生成时间、最后修改时间和最近使用的工具。
-- **收起 / 展开**：默认只展开最近一次对话，其余收起；标题行显示文件数、新建 / 修改数量和最近生成时间；支持「全部展开 / 全部收起」；手动收放选择会记在当前浏览器里，搜索时自动展开有匹配文件的对话。
+- **收起 / 展开**：默认全部收起；标题行显示文件数、新建 / 修改数量和最近生成时间；支持「全部展开 / 全部收起」；手动收放选择会记在当前浏览器里，搜索时自动展开有匹配文件的对话。升级到 1.2.1 后会忽略旧版的展开记忆，首次打开即为全部收起；之后仍会记住你手动展开或收起的选择。
 - **搜索与刷新**：按文件名、路径或对话标题搜索；可手动刷新，面板打开时会自动轮询更新。
 - **状态识别**：文件仍存在、已不存在、是否在工作区内都有标记；已不存在或工作区外的文件只保留「移除记录」。
 - **7 项文件操作**：
@@ -152,8 +152,9 @@
 
 ## 版本
 
-当前版本 **1.2.0**，更新内容见 [CHANGELOG.md](CHANGELOG.md)。
+当前版本 **1.2.1**，更新内容见 [CHANGELOG.md](CHANGELOG.md)。
 
+- **1.2.1**：默认全部收起；手动收放、全部展开 / 全部收起、搜索自动展开保持不变；使用新版展开记忆键，升级后首次打开即全部收起。
 - **1.2.0**：新增每个文件的 7 项操作；新增只读下载接口；菜单外保留复制路径、移除记录、删除文件。
 - **1.1.0**：按对话收起 / 展开、全部展开 / 全部收起、记忆手动选择、搜索自动展开。
 - **1.0.0**：按对话记录与展示 AI 生成 / 修改的文件。
@@ -175,7 +176,7 @@
 
 ## English
 
-**dsh-generated-files** is a community plugin for DeepSeek Harness (DSH). It adds an **AI-generated files** entry to the left sidebar, groups files created or modified by AI by conversation, records generation and last-modified times, and shows whether each file still exists. Conversations can be collapsed or expanded (only the latest is expanded by default, with expand-all / collapse-all and remembered choices), and files can be searched.
+**dsh-generated-files** is a community plugin for DeepSeek Harness (DSH). It adds an **AI-generated files** entry to the left sidebar, groups files created or modified by AI by conversation, records generation and last-modified times, and shows whether each file still exists. Conversations can be collapsed or expanded (all conversations are collapsed by default, with expand-all / collapse-all and remembered choices), and files can be searched.
 
 For each existing file inside the workspace, the **More…** menu opens it in the sidebar or a floating window, reveals it in its folder, opens it with the default app, saves it as / downloads it, or adds it to the chat input as a reference. Copy path, remove record, and delete file (with confirmation) stay outside the menu. Missing files or files outside the workspace only keep the remove-record action.
 

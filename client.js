@@ -15,7 +15,7 @@ window.__ModuleLoader__.load({
     const PANEL_ID = 'ai-generated-files'
     const API_BASE = '/dsh-generated-files/api'
     const REFRESH_MS = 5000
-    const EXPANDED_STORAGE_KEY = 'dsh-generated-files:expanded-groups:v1'
+    const EXPANDED_STORAGE_KEY = 'dsh-generated-files:expanded-groups:v2'
 
     const DICTS = {
       zh: {
@@ -1207,7 +1207,7 @@ window.__ModuleLoader__.load({
         function isGroupExpanded(id) {
           if (q) return !searchCollapsed.has(id)
           if (hasOwnKey(expandedMap, id)) return expandedMap[id] === true
-          return groups.length > 0 && groups[0].id === id
+          return false
         }
 
         const allExpanded = groups.length > 0 && groups.every((group) => isGroupExpanded(group.id))
@@ -1224,7 +1224,7 @@ window.__ModuleLoader__.load({
             return
           }
           setExpandedMap((previous) => {
-            const current = hasOwnKey(previous, id) ? previous[id] === true : (groups.length > 0 && groups[0].id === id)
+            const current = hasOwnKey(previous, id) ? previous[id] === true : false
             return { ...previous, [id]: !current }
           })
         }

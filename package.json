@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-generated-files",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "type": "module",
   "description": "Adds an AI-generated files panel to the DSH sidebar, grouped by conversation with collapsible file lists and native file actions.",
