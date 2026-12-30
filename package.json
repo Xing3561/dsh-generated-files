@@ -1,9 +1,9 @@
 {
   "name": "@local/dsh-generated-files",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "private": true,
   "type": "module",
-  "description": "Adds an AI-generated files panel to the DSH sidebar, grouped by conversation with collapsible file lists and native file actions.",
+  "description": "Adds an AI File Trail panel to the DSH sidebar, grouping AI-created or modified files by conversation with collapsible file lists and native file actions.",
   "author": "Xing3561",
   "license": "MIT",
   "homepage": "https://github.com/Xing3561/dsh-generated-files#readme",

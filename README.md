@@ -1,6 +1,6 @@
 # dsh-generated-files
 
-**AI 生成的文件 — 一个给 DeepSeek Harness 用的文件追踪插件**
+**AI 文件足迹 — 一个给 DeepSeek Harness 用的文件追踪插件**
 
 按对话收好 AI 新建或修改过的每一个文件，记录它是哪次对话、什么时候生成、现在还在不在；需要时，一键预览、定位、另存、引用或清理。
 
@@ -17,13 +17,13 @@
 - 文件**还存在吗**？是在工作区里，还是已经被删了？
 - 想打开、定位、另存或再引用到对话里，不想重新翻路径？
 
-这个插件在左侧栏加一个「**AI生成的文件**」入口，把所有记录按对话分组收好：先看目录，再展开某一组查看文件；每个文件都带着时间、状态和可执行的操作。收起 / 展开只是界面折叠，不会删除或移动任何文件。
+这个插件在左侧栏加一个「**AI 文件足迹**」入口（英文界面为 **AI File Trail**），把所有记录按对话分组收好：先看目录，再展开某一组查看文件；每个文件都带着时间、状态和可执行的操作。收起 / 展开只是界面折叠，不会删除或移动任何文件。
 
 > 数据只保存在本机，不上传；只记录插件启用之后 DSH 中 AI 的写入，不追溯历史对话。
 
 ## 界面
 
-![AI生成的文件主面板](docs/list.png)
+![AI 文件足迹主面板](docs/list.png)
 
 每个对话是一张卡片，默认全部收起；标题行始终显示文件数、新建 / 修改数量和最近生成时间，支持全部展开、全部收起并记住选择。
 
@@ -76,9 +76,9 @@
    - 打开左侧栏「**插件**」页面，通过添加 / 安装本地插件的入口，选择克隆下来的 `dsh-generated-files` 文件夹；
    - 或者让 DSH 里的智能体通过插件管理的 `install_bundle` 安装这个目录的绝对路径。
 
-3. 在插件列表中启用「**AI生成的文件**」，然后刷新 DSH 页面。
+3. 在插件列表中启用「**AI 文件足迹**」，然后刷新 DSH 页面。
 
-4. 左侧栏出现「**AI生成的文件**」入口，点击即可使用。插件启用后开始记录，之后的 AI 文件写入会出现在列表里。
+4. 左侧栏出现「**AI 文件足迹**」入口，点击即可使用。插件启用后开始记录，之后的 AI 文件写入会出现在列表里。
 
 > 更新插件：`git pull` 后，在插件页把本插件**停用再启用**（让 DSH 重新加载），并刷新页面。
 
@@ -152,8 +152,9 @@
 
 ## 版本
 
-当前版本 **1.2.1**，更新内容见 [CHANGELOG.md](CHANGELOG.md)。
+当前版本 **1.2.2**，更新内容见 [CHANGELOG.md](CHANGELOG.md)。
 
+- **1.2.2**：显示名称由「AI生成的文件」改为「AI 文件足迹」（英文 **AI File Trail**）；功能与数据格式保持不变。
 - **1.2.1**：默认全部收起；手动收放、全部展开 / 全部收起、搜索自动展开保持不变；使用新版展开记忆键，升级后首次打开即全部收起。
 - **1.2.0**：新增每个文件的 7 项操作；新增只读下载接口；菜单外保留复制路径、移除记录、删除文件。
 - **1.1.0**：按对话收起 / 展开、全部展开 / 全部收起、记忆手动选择、搜索自动展开。
@@ -176,7 +177,7 @@
 
 ## English
 
-**dsh-generated-files** is a community plugin for DeepSeek Harness (DSH). It adds an **AI-generated files** entry to the left sidebar, groups files created or modified by AI by conversation, records generation and last-modified times, and shows whether each file still exists. Conversations can be collapsed or expanded (all conversations are collapsed by default, with expand-all / collapse-all and remembered choices), and files can be searched.
+**dsh-generated-files** is a community plugin for DeepSeek Harness (DSH). It adds an **AI File Trail** entry to the left sidebar, groups files created or modified by AI by conversation, records generation and last-modified times, and shows whether each file still exists. Conversations can be collapsed or expanded (all conversations are collapsed by default, with expand-all / collapse-all and remembered choices), and files can be searched.
 
 For each existing file inside the workspace, the **More…** menu opens it in the sidebar or a floating window, reveals it in its folder, opens it with the default app, saves it as / downloads it, or adds it to the chat input as a reference. Copy path, remove record, and delete file (with confirmation) stay outside the menu. Missing files or files outside the workspace only keep the remove-record action.
 

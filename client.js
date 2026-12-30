@@ -1,5 +1,5 @@
 /**
- * Client half of the "AI生成的文件" plugin.
+ * Client half of the "AI 文件足迹" plugin.
  *
  * Registers:
  *  - `sidebar.panellist`: the sidebar entry (id `ai-generated-files`)
@@ -19,8 +19,8 @@ window.__ModuleLoader__.load({
 
     const DICTS = {
       zh: {
-        'entry.label': 'AI生成的文件',
-        'panel.title': 'AI生成的文件',
+        'entry.label': 'AI 文件足迹',
+        'panel.title': 'AI 文件足迹',
         'panel.subtitle': '按对话查看 AI 新建或修改过的文件',
         'panel.back': '返回对话',
         'panel.refresh': '刷新',
@@ -95,8 +95,8 @@ window.__ModuleLoader__.load({
         'panel.outsideHint': '工作区外的文件只能移除记录',
       },
       en: {
-        'entry.label': 'AI-generated files',
-        'panel.title': 'AI-generated files',
+        'entry.label': 'AI File Trail',
+        'panel.title': 'AI File Trail',
         'panel.subtitle': 'Files AI created or modified, grouped by conversation',
         'panel.back': 'Back to conversation',
         'panel.refresh': 'Refresh',

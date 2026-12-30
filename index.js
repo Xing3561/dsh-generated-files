@@ -1,5 +1,5 @@
 /**
- * Host half of the "AI生成的文件" plugin.
+ * Host half of the "AI 文件足迹" plugin.
  *
  * It observes DSH tool executions and records files that AI created or modified,
  * grouped by the conversation that caused the write. The client half renders the
