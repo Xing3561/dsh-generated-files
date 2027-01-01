@@ -554,16 +554,29 @@ function createCatalog(ctx) {
     return { inWorkspace: true, relativePath: rel.split(path.sep).join('/') }
   }
 
+  function groupIdForRecord(record, map) {
+    const originalSessionId = record.originalSessionId || record.sessionId
+    if (map.has(originalSessionId)) return rootIdFor(map, originalSessionId)
+    if (map.has(record.sessionId)) return rootIdFor(map, record.sessionId)
+    return record.sessionId
+  }
+
+  /** Record ids that currently belong to one conversation group. */
+  async function groupRecordIds(registry, sessionId) {
+    if (typeof sessionId !== 'string' || !sessionId) return []
+    const map = await getSessionMap()
+    return registry.records
+      .filter((record) => groupIdForRecord(record, map) === sessionId)
+      .map((record) => record.id)
+  }
+
   async function buildPayload(registry) {
     const map = await getSessionMap()
     const items = []
     for (const record of registry.records) {
       const filePath = normalizeAbsolute(record.filePath) || record.filePath
       const originalSessionId = record.originalSessionId || record.sessionId
-      let groupId
-      if (map.has(originalSessionId)) groupId = rootIdFor(map, originalSessionId)
-      else if (map.has(record.sessionId)) groupId = rootIdFor(map, record.sessionId)
-      else groupId = record.sessionId
+      const groupId = groupIdForRecord(record, map)
       const workspaceRoot = normalizeRoot(record.workspaceRoot)
       const verdict = workspaceVerdict(workspaceRoot, filePath)
       const stat = statFile(filePath)
@@ -612,7 +625,7 @@ function createCatalog(ctx) {
     return { records: items, sessions, serverTime: Date.now() }
   }
 
-  return { buildPayload }
+  return { buildPayload, groupRecordIds }
 }
 
 /* ------------------------------------------------------------------ */
@@ -802,7 +815,9 @@ function createHandler(ctx, registry) {
         return
       }
 
-      if (pathname === `${ROUTE}/api/forget` || pathname === `${ROUTE}/api/delete-file`) {
+      if (pathname === `${ROUTE}/api/forget`
+        || pathname === `${ROUTE}/api/forget-group`
+        || pathname === `${ROUTE}/api/delete-file`) {
         if (method !== 'POST') {
           sendJson(res, 405, { error: 'METHOD_NOT_ALLOWED', message: '只支持 POST' })
           return
@@ -819,6 +834,37 @@ function createHandler(ctx, registry) {
           sendJson(res, error?.status || 400, { error: 'BAD_REQUEST', message: error?.message || '请求格式不正确' })
           return
         }
+        if (pathname === `${ROUTE}/api/forget-group`) {
+          // Clear one conversation's attribution only. This endpoint never
+          // touches disk, so files shared with (or referenced by) other
+          // conversations keep both their contents and their other records.
+          const sessionId = typeof body?.sessionId === 'string' ? body.sessionId : ''
+          if (!sessionId) {
+            sendJson(res, 400, { error: 'SESSION_REQUIRED', message: '缺少对话标识' })
+            return
+          }
+          if (body?.confirm !== true) {
+            sendJson(res, 400, { error: 'CONFIRM_REQUIRED', message: '清空记录需要确认' })
+            return
+          }
+          const removedIds = new Set(await catalog.groupRecordIds(registry, sessionId))
+          const before = registry.records
+          const kept = before.filter((record) => !removedIds.has(record.id))
+          const removedCount = before.length - kept.length
+          if (removedCount > 0) {
+            registry.records = kept
+            try {
+              registry.save()
+            } catch (error) {
+              registry.records = before
+              sendJson(res, 500, { error: 'SAVE_FAILED', message: `保存记录失败：${error?.message || String(error)}` })
+              return
+            }
+          }
+          sendJson(res, 200, { ok: true, sessionId, removedCount })
+          return
+        }
+
         const id = typeof body?.id === 'string' ? body.id : ''
         const record = registry.get(id)
         if (!record) {

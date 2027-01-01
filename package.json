@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-generated-files",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "private": true,
   "type": "module",
   "description": "Adds an AI File Trail panel to the DSH sidebar, grouping AI-created or modified files by conversation with collapsible file lists and native file actions.",

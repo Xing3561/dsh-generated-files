@@ -45,6 +45,10 @@
 
 「删除文件」会先显示二次确认，并说明删除的是整份文件、无法恢复；点「确认删除」才会真正删除，点「取消」不做任何改动。
 
+![清空本对话的文件记录](docs/group-clear.png)
+
+每个对话标题行右侧有「清空本对话」。确认后只移除这个对话下的全部归属记录，不会删除磁盘文件；同一文件若也在其他对话中出现，其他对话的记录保留。取消不做任何改动。
+
 ## 功能
 
 - **按对话分组**：左侧栏入口 + 主面板，按对话列出文件；子代理的文件归到主对话组。
@@ -65,6 +69,7 @@
   | 复制路径 | 复制完整路径到剪贴板 |
 
 - **记录管理**：
+  - 「清空本对话」：移除这个对话下的全部文件归属记录（含子代理归到本对话的记录），**不删除磁盘文件**；同一文件在其他对话中的关联保持不动，其他对话不受影响；需要二次确认，清空后无法恢复这些归属记录；
   - 「移除记录」：只从列表里移除，不删除文件；
   - 「删除文件」：仅对工作区内仍存在的文件可用，需要二次确认，永久删除且不进回收站；
   - 删除前会实时校验工作区根目录与真实路径，只允许删除工作区内的普通文件或符号链接本身。
@@ -103,6 +108,7 @@
 - 点击对话标题行展开 / 收起该对话。
 - 「全部展开 / 全部收起」对当前可见（含搜索结果）的对话生效。
 - 搜索框支持文件名、路径、对话标题；清空搜索后恢复之前的手动收放状态。
+- 每个对话标题行有「清空本对话」：确认后只清空本对话的归属记录，不删除磁盘文件，也不影响其他对话；要删除单个文件请用该文件行的「删除文件」。
 - 面板打开时每 5 秒自动刷新一次；也可以点「刷新」立即更新。
 - 面板里只显示记录；文件被外部删除后，下一次刷新会标记为「仅记录」，打开类操作自动置灰。
 
@@ -167,8 +173,9 @@
 
 ## 版本
 
-当前版本 **1.2.3**，更新内容见 [CHANGELOG.md](CHANGELOG.md)。
+当前版本 **1.2.4**，更新内容见 [CHANGELOG.md](CHANGELOG.md)。
 
+- **1.2.4**：每个对话新增「清空本对话」——只移除该对话的归属记录，不删除磁盘文件，不影响其他对话；子代理记录随主对话清空；新增展示图。
 - **1.2.3**：补充插件市场展示图（搜索、文件状态、删除确认），新增 screenshots.json 展示图清单；功能不变。
 - **1.2.2**：显示名称由「AI生成的文件」改为「AI 文件足迹」（英文 **AI File Trail**）；功能与数据格式保持不变。
 - **1.2.1**：默认全部收起；手动收放、全部展开 / 全部收起、搜索自动展开保持不变；使用新版展开记忆键，升级后首次打开即全部收起。
@@ -196,6 +203,8 @@
 **dsh-generated-files** is a community plugin for DeepSeek Harness (DSH). It adds an **AI File Trail** entry to the left sidebar, groups files created or modified by AI by conversation, records generation and last-modified times, and shows whether each file still exists. Conversations can be collapsed or expanded (all conversations are collapsed by default, with expand-all / collapse-all and remembered choices), and files can be searched.
 
 For each existing file inside the workspace, the **More…** menu opens it in the sidebar or a floating window, reveals it in its folder, opens it with the default app, saves it as / downloads it, or adds it to the chat input as a reference. Copy path, remove record, and delete file (with confirmation) stay outside the menu. Missing files or files outside the workspace only keep the remove-record action.
+
+Each conversation header also offers **Clear conversation**, which removes only that conversation’s attribution records after confirmation — files on disk and records in other conversations stay untouched. Subagent records are cleared together with their root conversation.
 
 Tracking starts when the plugin is enabled and does not backfill old conversations. Records stay on this machine. Tested on **DSH 0.3.0-rc.5 (Windows desktop)**; other DSH versions and platforms are untested. This is not an official DeepSeek plugin: it relies on internal DSH APIs that may change, and is provided **as is** without warranty. See [DISCLAIMER.md](DISCLAIMER.md) and [LICENSE](LICENSE).
 

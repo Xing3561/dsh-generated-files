@@ -68,11 +68,19 @@ window.__ModuleLoader__.load({
         'panel.group.expandAria': '展开此对话的文件',
         'panel.group.collapseAria': '收起此对话的文件',
         'panel.group.controls': '文件列表展开与收起',
+        'panel.group.clear': '清空本对话',
+        'panel.group.clearAria': '清空此对话的文件记录',
+        'panel.group.clearTitle': '清空这个对话的文件记录？',
+        'panel.group.clearBody': '将移除这个对话下的 {count} 条归属记录。只解除本对话与这些文件的关联，不会删除磁盘文件，也不会改动其他对话里的记录。',
+        'panel.group.clearHint': '只清空本对话的文件记录，不删除磁盘文件，也不影响其他对话',
+        'panel.group.clearConfirm': '仅移除这些记录',
+        'panel.group.clearBusy': '移除中…',
         'panel.tool': '工具',
         'panel.untitled': '未命名对话',
         'panel.toast.forgot': '已移除记录（未删除文件）',
         'panel.toast.deleted': '已删除文件',
         'panel.toast.missing': '文件已不存在，记录已清除',
+        'panel.toast.groupForgot': '已移除本对话的 {count} 条文件记录（文件保留，其他对话不受影响）',
         'panel.error.prefix': '操作失败：',
         'panel.copyError': '复制失败，请手动选择路径后复制',
         'panel.error.missing': '文件已不存在，无法执行该操作',
@@ -144,11 +152,19 @@ window.__ModuleLoader__.load({
         'panel.group.expandAria': 'Expand files in this conversation',
         'panel.group.collapseAria': 'Collapse files in this conversation',
         'panel.group.controls': 'Expand and collapse file lists',
+        'panel.group.clear': 'Clear conversation',
+        'panel.group.clearAria': 'Clear file records in this conversation',
+        'panel.group.clearTitle': 'Clear this conversation’s file records?',
+        'panel.group.clearBody': 'This removes {count} attribution record(s) from this conversation only. The files on disk and records in every other conversation stay untouched.',
+        'panel.group.clearHint': 'Only clears this conversation’s file records; files on disk and other conversations are untouched',
+        'panel.group.clearConfirm': 'Remove records only',
+        'panel.group.clearBusy': 'Removing…',
         'panel.tool': 'Tool',
         'panel.untitled': 'Untitled conversation',
         'panel.toast.forgot': 'Record removed (file kept)',
         'panel.toast.deleted': 'File deleted',
         'panel.toast.missing': 'File was already gone; record cleared',
+        'panel.toast.groupForgot': 'Removed {count} file record(s) from this conversation (files kept; other conversations untouched)',
         'panel.error.prefix': 'Action failed: ',
         'panel.copyError': 'Copy failed. Select the path and copy it manually.',
         'panel.error.missing': 'The file no longer exists.',
@@ -328,33 +344,46 @@ window.__ModuleLoader__.load({
   overflow: visible;
   margin-bottom: 12px;
 }
-.gf-session-head {
+.gf-session-header {
   width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px 0 0;
+  border-bottom: 1px solid var(--dsw-alias-border-l1, rgba(127,127,127,.18));
+  background: var(--dsw-alias-bg-layer-2, rgba(127,127,127,.06));
+  transition: background 120ms ease;
+  border-radius: 11px 11px 0 0;
+}
+.gf-session-header:hover {
+  background: color-mix(in srgb, var(--dsw-alias-bg-layer-2, rgba(127,127,127,.06)) 68%, var(--dsw-alias-bg-layer-1, #ffffff));
+}
+.gf-session-head {
+  flex: 1;
+  min-width: 0;
   box-sizing: border-box;
   margin: 0;
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 14px;
+  padding: 10px 6px 10px 14px;
   appearance: none;
   border: 0;
-  border-bottom: 1px solid var(--dsw-alias-border-l1, rgba(127,127,127,.18));
-  background: var(--dsw-alias-bg-layer-2, rgba(127,127,127,.06));
+  background: transparent;
   color: var(--dsw-alias-label-secondary, #6b7280);
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: background 120ms ease;
-  border-radius: 11px 11px 0 0;
-}
-.gf-session-head:hover {
-  background: color-mix(in srgb, var(--dsw-alias-bg-layer-2, rgba(127,127,127,.06)) 68%, var(--dsw-alias-bg-layer-1, #ffffff));
+  border-radius: 11px;
 }
 .gf-session-head:focus-visible {
   outline: 2px solid var(--dsw-alias-brand-primary, #3b6ef6);
   outline-offset: -3px;
 }
-.gf-session.collapsed .gf-session-head { border-bottom-color: transparent; border-radius: 11px; }
+.gf-session.collapsed .gf-session-header { border-bottom-color: transparent; border-radius: 11px; }
+.gf-group-clear { flex: none; min-height: 26px; padding: 3px 8px; font-size: 11.5px; }
+.gf-group-confirm { margin: 10px 12px; }
 .gf-chevron {
   flex: none;
   display: inline-flex;
@@ -365,7 +394,7 @@ window.__ModuleLoader__.load({
 }
 .gf-session.expanded .gf-chevron { transform: rotate(90deg); }
 @media (prefers-reduced-motion: reduce) {
-  .gf-session-head, .gf-chevron { transition: none; }
+  .gf-session-header, .gf-chevron { transition: none; }
 }
 .gf-session-title {
   flex: 1;
@@ -821,6 +850,8 @@ window.__ModuleLoader__.load({
         const [query, setQuery] = React.useState('')
         const [busyId, setBusyId] = React.useState('')
         const [confirmId, setConfirmId] = React.useState('')
+        const [busyGroupId, setBusyGroupId] = React.useState('')
+        const [confirmGroupId, setConfirmGroupId] = React.useState('')
         const [menuId, setMenuId] = React.useState('')
         const [menuPos, setMenuPos] = React.useState(null)
         const [copiedId, setCopiedId] = React.useState('')
@@ -1005,7 +1036,7 @@ window.__ModuleLoader__.load({
         }
 
         async function forgetRecord(record) {
-          if (busyId) return
+          if (busyId || busyGroupId) return
           setBusyId(record.id)
           try {
             await callApi('forget', { id: record.id })
@@ -1021,7 +1052,7 @@ window.__ModuleLoader__.load({
         }
 
         async function deleteFile(record) {
-          if (busyId) return
+          if (busyId || busyGroupId) return
           setBusyId(record.id)
           try {
             const result = await callApi('delete-file', { id: record.id, confirm: true })
@@ -1036,8 +1067,24 @@ window.__ModuleLoader__.load({
           }
         }
 
+        async function clearGroup(group) {
+          if (busyId || busyGroupId) return
+          setBusyGroupId(group.id)
+          try {
+            const result = await callApi('forget-group', { sessionId: group.id, confirm: true })
+            setConfirmGroupId('')
+            showToast('ok', t('panel.toast.groupForgot').replace('{count}', String(result.removedCount ?? group.total ?? group.rows.length)))
+            inFlightRef.current = false
+            await loadList(false)
+          } catch (error) {
+            showToast('error', `${t('panel.error.prefix')}${error?.message || String(error)}`)
+          } finally {
+            if (aliveRef.current) setBusyGroupId('')
+          }
+        }
+
         async function runAction(record, work) {
-          if (busyId) return
+          if (busyId || busyGroupId) return
           setBusyId(record.id)
           try {
             await work(record)
@@ -1196,7 +1243,7 @@ window.__ModuleLoader__.load({
           }
           if (rows.length === 0) continue
           rows = [...rows].sort((a, b) => (b.lastAt || 0) - (a.lastAt || 0))
-          groups.push({ id, title, rows })
+          groups.push({ id, title, rows, total: allRecords.length })
         }
 
         const totalFiles = data.records.length
@@ -1252,7 +1299,7 @@ window.__ModuleLoader__.load({
           )
         }
 
-        function renderRow(record) {
+        function renderRow(record, groupBusy = false) {
           const created = record.action === 'created'
           const canDelete = Boolean(record.inWorkspace && record.exists)
           const confirming = confirmId === record.id
@@ -1263,7 +1310,7 @@ window.__ModuleLoader__.load({
           const mention = formatFileMention(record.filePath)
           const fileActions = getService('fileActions')
           const nativeSaveAs = Boolean(fileActions && fileActions.canSaveAs === true)
-          const locked = busy || confirming
+          const locked = busy || confirming || groupBusy
           const menuOpen = menuId === record.id
           const moreItem = (key, icon, label, disabled, hint, work) => h(
             'button',
@@ -1398,7 +1445,7 @@ window.__ModuleLoader__.load({
                 {
                   type: 'button',
                   className: 'gf-btn',
-                  disabled: busy || confirming,
+                    disabled: locked,
                   title: t('panel.action.forget'),
                   onClick: () => { forgetRecord(record) },
                 },
@@ -1411,9 +1458,14 @@ window.__ModuleLoader__.load({
                   {
                     type: 'button',
                     className: 'gf-btn danger',
-                    disabled: busy,
+                    disabled: busy || groupBusy,
                     title: t('panel.action.delete'),
-                    onClick: () => setConfirmId(record.id),
+                    onClick: () => {
+                      setConfirmId(record.id)
+                      setConfirmGroupId('')
+                      setMenuId('')
+                      setMenuPos(null)
+                    },
                   },
                   h(Icon, { name: 'trash', size: 13 }),
                   h('span', null, t('panel.action.delete')),
@@ -1476,44 +1528,105 @@ window.__ModuleLoader__.load({
             null,
             groups.map((group, index) => {
               const expanded = isGroupExpanded(group.id)
+              const groupBusy = busyGroupId === group.id
+              const groupConfirming = confirmGroupId === group.id
               const createdCount = group.rows.filter((record) => record.action === 'created').length
               const modifiedCount = group.rows.length - createdCount
               const bodyId = `gf-group-body-${index}`
+              const groupTotal = group.total ?? group.rows.length
               return h(
                 'section',
                 { key: group.id, className: expanded ? 'gf-session expanded' : 'gf-session collapsed' },
                 h(
-                  'button',
-                  {
-                    type: 'button',
-                    className: 'gf-session-head',
-                    'aria-expanded': expanded,
-                    'aria-controls': expanded ? bodyId : undefined,
-                    title: expanded ? t('panel.group.collapseAria') : t('panel.group.expandAria'),
-                    onClick: () => { toggleGroup(group.id) },
-                  },
-                  h('span', { className: 'gf-chevron', 'aria-hidden': true }, h(Icon, { name: 'chevron', size: 14 })),
-                  h(Icon, { name: 'folder', size: 15 }),
-                  h('span', { className: 'gf-session-title', title: group.title }, group.title),
-                  createdCount > 0
-                    ? h('span', { className: 'gf-mini created' }, `${t('panel.badge.created')} ${createdCount}`)
-                    : null,
-                  modifiedCount > 0
-                    ? h('span', { className: 'gf-mini modified' }, `${t('panel.badge.modified')} ${modifiedCount}`)
-                    : null,
-                  h('span', { className: 'gf-count' }, `${group.rows.length} ${t('panel.summary.files')}`),
+                  'div',
+                  { className: 'gf-session-header' },
                   h(
-                    'span',
-                    { className: 'gf-session-time' },
-                    `${t('panel.time.latest')} ${formatTime(Math.max(...group.rows.map((record) => record.lastAt || 0)), localeId)}`,
+                    'button',
+                    {
+                      type: 'button',
+                      className: 'gf-session-head',
+                      'aria-expanded': expanded,
+                      'aria-controls': expanded ? bodyId : undefined,
+                      title: expanded ? t('panel.group.collapseAria') : t('panel.group.expandAria'),
+                      onClick: () => { toggleGroup(group.id) },
+                    },
+                    h('span', { className: 'gf-chevron', 'aria-hidden': true }, h(Icon, { name: 'chevron', size: 14 })),
+                    h(Icon, { name: 'folder', size: 15 }),
+                    h('span', { className: 'gf-session-title', title: group.title }, group.title),
+                    createdCount > 0
+                      ? h('span', { className: 'gf-mini created' }, `${t('panel.badge.created')} ${createdCount}`)
+                      : null,
+                    modifiedCount > 0
+                      ? h('span', { className: 'gf-mini modified' }, `${t('panel.badge.modified')} ${modifiedCount}`)
+                      : null,
+                    h('span', { className: 'gf-count' }, `${group.rows.length} ${t('panel.summary.files')}`),
+                    h(
+                      'span',
+                      { className: 'gf-session-time' },
+                      `${t('panel.time.latest')} ${formatTime(Math.max(...group.rows.map((record) => record.lastAt || 0)), localeId)}`,
+                    ),
+                    h('span', { className: 'gf-toggle-hint' }, expanded ? t('panel.group.collapse') : t('panel.group.expand')),
                   ),
-                  h('span', { className: 'gf-toggle-hint' }, expanded ? t('panel.group.collapse') : t('panel.group.expand')),
+                  h(
+                    'button',
+                    {
+                      type: 'button',
+                      className: 'gf-btn danger gf-group-clear',
+                      disabled: loading || Boolean(busyGroupId) || Boolean(busyId),
+                      title: t('panel.group.clearHint'),
+                      'aria-label': `${t('panel.group.clearAria')}: ${group.title}`,
+                      onClick: () => {
+                        setConfirmGroupId(group.id)
+                        setConfirmId('')
+                        setMenuId('')
+                        setMenuPos(null)
+                      },
+                    },
+                    h(Icon, { name: 'trash', size: 12 }),
+                    h('span', { className: 'gf-group-clear-label' }, t('panel.group.clear')),
+                  ),
                 ),
+                groupConfirming
+                  ? h(
+                    'div',
+                    { className: 'gf-confirm gf-group-confirm', role: 'alert' },
+                    h(
+                      'div',
+                      { className: 'gf-confirm-text' },
+                      h('div', { className: 'gf-confirm-title' }, t('panel.group.clearTitle')),
+                      h('div', { className: 'gf-confirm-body' }, t('panel.group.clearBody').replace('{count}', String(groupTotal))),
+                    ),
+                    h(
+                      'div',
+                      { className: 'gf-confirm-actions' },
+                      h(
+                        'button',
+                        {
+                          type: 'button',
+                          className: 'gf-btn',
+                          disabled: groupBusy,
+                          onClick: () => { setConfirmGroupId('') },
+                        },
+                        t('panel.confirm.cancel'),
+                      ),
+                      h(
+                        'button',
+                        {
+                          type: 'button',
+                          className: 'gf-btn danger solid',
+                          disabled: groupBusy,
+                          onClick: () => { clearGroup(group) },
+                        },
+                        groupBusy ? t('panel.group.clearBusy') : t('panel.group.clearConfirm'),
+                      ),
+                    ),
+                  )
+                  : null,
                 expanded
                   ? h(
                     'div',
                     { id: bodyId, className: 'gf-rows', role: 'region', 'aria-label': group.title },
-                    group.rows.map((record) => renderRow(record)),
+                    group.rows.map((record) => renderRow(record, groupBusy)),
                   )
                   : null,
               )
@@ -1574,7 +1687,13 @@ window.__ModuleLoader__.load({
                   placeholder: t('panel.search.placeholder'),
                   'aria-label': t('panel.search.aria'),
                   spellCheck: false,
-                  onChange: (event) => setQuery(event.target.value),
+                  onChange: (event) => {
+                    setQuery(event.target.value)
+                    setConfirmGroupId('')
+                    setConfirmId('')
+                    setMenuId('')
+                    setMenuPos(null)
+                  },
                 }),
               ),
               groups.length > 0
